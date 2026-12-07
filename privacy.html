@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Iratech Design</title>
+  <meta name="description" content="Privacy Policy and Affiliate Disclosure for Iratech Design.">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161920' stroke='%23262b36' stroke-width='2'/%3E%3Ccircle cx='21' cy='18' r='3.5' fill='%232dd4bf'/%3E%3Crect x='17.5' y='26' width='7' height='22' rx='3.5' fill='%23f1f5f9'/%3E%3Cpath d='M43 16v32m0-16c-6 0-11 4.2-11 9.5S37 48 43 48' fill='none' stroke='%2338bdf8' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #161920;
+      --surface-hover: #1b1f28;
+      --border: #262b36;
+      --border-strong: #323949;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --accent-teal: #2dd4bf;
+      --accent-cyan: #38bdf8;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --max-width: 1080px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(45, 212, 191, 0.08), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 85% 15%, rgba(56, 189, 248, 0.05), transparent 65%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 17, 21, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 1.0625rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Main Policy Content */
+    main {
+      flex: 1;
+      padding: 64px 0 88px;
+    }
+
+    .policy-wrap {
+      max-width: 760px;
+      margin-inline: auto;
+    }
+
+    .policy-header {
+      margin-bottom: 36px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .policy-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-teal);
+      margin-bottom: 10px;
+    }
+
+    .policy-header h1 {
+      font-size: clamp(2rem, 4vw, 2.65rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .effective-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .effective-date strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .policy-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .policy-card h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      color: var(--accent-teal);
+      font-size: 0.8rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .policy-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .policy-card p + p {
+      margin-top: 12px;
+    }
+
+    .disclosure-quote {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 17, 21, 0.65);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-teal);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .inline-link {
+      color: var(--accent-cyan);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color 0.18s ease;
+    }
+
+    .inline-link:hover {
+      color: var(--accent-teal);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: rgba(22, 25, 32, 0.45);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 28px;
+    }
+
+    .footer-disclosure {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .footer-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.875rem;
+      color: var(--text-subtle);
+    }
+
+    .footer-link {
+      color: var(--accent-teal);
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        height: 64px;
+      }
+
+      main {
+        padding: 44px 0 64px;
+      }
+
+      .policy-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Iratech Design Home">
+        <svg class="brand-badge" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="62" height="62" rx="14" fill="#161920" stroke="#262b36" stroke-width="2"/>
+          <circle cx="21" cy="18" r="3.5" fill="#2dd4bf"/>
+          <rect x="17.5" y="26" width="7" height="22" rx="3.5" fill="#f1f5f9"/>
+          <path d="M43 16V48M43 32C37 32 32 36.2 32 41.5C32 46.8 37 48 43 48" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Iratech Design</span>
+      </a>
+      <a href="index.html" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"/>
+          <path d="M12 19l-7-7 7-7"/>
+        </svg>
+        Back to Home
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="policy-wrap">
+        <div class="policy-header">
+          <p class="policy-label">Legal &amp; API Compliance</p>
+          <h1>Privacy Policy</h1>
+          <p class="effective-date">Effective Date: <strong>December 7, 2026</strong></p>
+        </div>
+
+        <div class="policy-sections">
+          <section class="policy-card" aria-labelledby="section-overview">
+            <h2 id="section-overview">
+              <span class="section-num">1</span>
+              Overview &amp; Internal API Usage
+            </h2>
+            <p>
+              Iratech Design operates internal content scheduling tools connecting exclusively to Iratech Design's own authorized Pinterest Business account via the official Pinterest v5 API, and does not collect, store, process, or sell personal data from third-party Pinterest users or website visitors.
+            </p>
+            <p>
+              This static website does not use tracking cookies, user accounts, analytics trackers, or contact forms that gather personal information.
+            </p>
+          </section>
+
+          <section class="policy-card" aria-labelledby="section-affiliate">
+            <h2 id="section-affiliate">
+              <span class="section-num">2</span>
+              Affiliate Disclosure
+            </h2>
+            <p>
+              Iratech Design is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.
+            </p>
+            <blockquote class="disclosure-quote">
+              "As an Amazon Associate I earn from qualifying purchases."
+            </blockquote>
+          </section>
+
+          <section class="policy-card" aria-labelledby="section-third-party">
+            <h2 id="section-third-party">
+              <span class="section-num">3</span>
+              Third-Party Links
+            </h2>
+            <p>
+              Curated pins, posts, and outbound product links shared by Iratech Design direct to Amazon.com (as well as our official Pinterest profile), which operates independently under its own Privacy Notice and terms of service. We encourage visitors to review Amazon's Privacy Notice when visiting external product pages.
+            </p>
+          </section>
+
+          <section class="policy-card" aria-labelledby="section-contact">
+            <h2 id="section-contact">
+              <span class="section-num">4</span>
+              Contact Information
+            </h2>
+            <p>
+              For questions regarding this Privacy Policy or our curated workspace content, please reach out through our official profile at
+              <a href="https://www.pinterest.com/iratechdesign" target="_blank" rel="noopener noreferrer" class="inline-link">https://www.pinterest.com/iratechdesign</a>.
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+      <div class="footer-meta">
+        <span>&copy; 2026 Iratech Design</span>
+        <a href="index.html" class="footer-link">Home</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
