@@ -54,14 +54,16 @@ iratech-pinterest-bot/
 │   ├── controllers/
 │   │   └── pin_controller.py             # Orchestration controller (max 1 pin/run, 201 Created gate)
 │   ├── services/
-│   │   └── github_secrets_service.py     # Optional GitHub Secrets updater on token rotation
-│   ├── image_builder.py                  # Public Pillow rendering facade
+│   │   ├── github_secrets_service.py     # Optional GitHub Secrets updater on token rotation
+│   │   └── pexels_service.py             # Pexels API vertical background fetcher + cache + fallbacks
+│   ├── image_builder.py                  # Public Pillow rendering & AUTO background facade
 │   └── pinterest_client.py               # Pinterest v5 API client (OAuth refresh, boards, create_pin)
 └── tests/
     ├── test_compliance.py
     ├── test_repositories.py
     ├── test_image_builder.py
-    └── test_controller_and_client.py
+    ├── test_controller_and_client.py
+    └── test_pexels_and_auto_bg.py
 ```
 
 ---
@@ -81,6 +83,9 @@ iratech-pinterest-bot/
 6. **Single-Pin Rate & Atomic State Mutation:**
    - `main.py` processes at most **1** eligible `PENDING` row per run.
    - `data/queue.csv` (`POSTED`) and `data/history.json` are updated **only** upon HTTP `201 Created`.
+7. **Automatic Background Resolution (`background_image_path = AUTO` or empty):**
+   - Searches Pexels API (`PEXELS_API_KEY`, portrait orientation, `"minimalist desk setup"` / `"home office desk"`), caches to `output/cache/`, and renders the `1000x1500` overlay.
+   - When `PEXELS_API_KEY` is missing or offline, rotates randomly through `assets/backgrounds/` images, or generates a sleek dark-teal gradient card if that folder is empty.
 
 ---
 
@@ -103,5 +108,5 @@ python main.py --list-boards
 
 ### Pending Setup Actions
 - [ ] Create GitHub repository `https://github.com/Shri-85535/iratech-pinterest-bot` and push `iratech-pinterest-bot/` (`main`).
-- [ ] Add repository secrets in GitHub (`PINTEREST_APP_ID`, `PINTEREST_APP_SECRET`, `PINTEREST_ACCESS_TOKEN`, `PINTEREST_REFRESH_TOKEN`, optional `GITHUB_TOKEN`).
+- [ ] Add repository secrets in GitHub (`PINTEREST_APP_ID`, `PINTEREST_APP_SECRET`, `PINTEREST_ACCESS_TOKEN`, `PINTEREST_REFRESH_TOKEN`, optional `PEXELS_API_KEY`, optional `GITHUB_TOKEN`).
 - [ ] Run `python main.py --list-boards` and replace placeholder `board_id` values in `data/queue.csv` before enabling live scheduled runs.
