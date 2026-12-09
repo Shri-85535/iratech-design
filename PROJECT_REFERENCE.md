@@ -42,7 +42,8 @@ iratech-pinterest-bot/
 │   └── history.json                      # Schema: [{"asin", "board_id", "pin_id", "posted_at"}]
 ├── output/                               # --dry-run preview.png target
 ├── scripts/
-│   └── create_sample_bg.py               # Fallback 1000x1500 dark gradient generator
+│   ├── create_sample_bg.py               # Fallback 1000x1500 dark gradient generator
+│   └── get_oauth_tokens.py               # One-time OAuth 2.0 localhost:8080 token generator (pins:write)
 ├── src/
 │   ├── models/
 │   │   ├── pin_item.py                   # PinItem, PinStatus, HistoryEntry, PinPayload
@@ -63,7 +64,8 @@ iratech-pinterest-bot/
     ├── test_repositories.py
     ├── test_image_builder.py
     ├── test_controller_and_client.py
-    └── test_pexels_and_auto_bg.py
+    ├── test_pexels_and_auto_bg.py
+    └── test_oauth_helper.py
 ```
 
 ---
@@ -102,11 +104,15 @@ python scripts/create_sample_bg.py
 # 3. Verify graphic & JSON payload locally (no network call, no state change)
 python main.py --dry-run
 
-# 4. List Pinterest boards to populate data/queue.csv
+# 4. Obtain initial Pinterest v5 access & refresh tokens (pins:write scope)
+python scripts/get_oauth_tokens.py --write-env
+
+# 5. List Pinterest boards to populate data/queue.csv
 python main.py --list-boards
 ```
 
 ### Pending Setup Actions
-- [ ] Create GitHub repository `https://github.com/Shri-85535/iratech-pinterest-bot` and push `iratech-pinterest-bot/` (`main`).
+- [x] Create GitHub repository `https://github.com/Shri-85535/iratech-pinterest-bot` and push `iratech-pinterest-bot/` (`main`).
+- [ ] Run `python scripts/get_oauth_tokens.py --write-env` locally to generate initial `PINTEREST_ACCESS_TOKEN` and `PINTEREST_REFRESH_TOKEN` with `pins:write` scope.
 - [ ] Add repository secrets in GitHub (`PINTEREST_APP_ID`, `PINTEREST_APP_SECRET`, `PINTEREST_ACCESS_TOKEN`, `PINTEREST_REFRESH_TOKEN`, optional `PEXELS_API_KEY`, optional `GITHUB_TOKEN`).
 - [ ] Run `python main.py --list-boards` and replace placeholder `board_id` values in `data/queue.csv` before enabling live scheduled runs.
