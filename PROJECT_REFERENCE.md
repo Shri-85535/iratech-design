@@ -43,7 +43,8 @@ iratech-pinterest-bot/
 ├── output/                               # --dry-run preview.png target
 ├── scripts/
 │   ├── create_sample_bg.py               # Fallback 1000x1500 dark gradient generator
-│   └── get_oauth_tokens.py               # One-time OAuth 2.0 localhost:8080 token generator (pins:write)
+│   ├── get_oauth_tokens.py               # One-time OAuth 2.0 localhost:8080 token generator (boards:write,pins:write)
+│   └── switch_to_production.py           # Helper to switch Sandbox -> Production (config, pin-001, history, dry-run)
 ├── src/
 │   ├── models/
 │   │   ├── pin_item.py                   # PinItem, PinStatus, HistoryEntry, PinPayload
@@ -65,7 +66,8 @@ iratech-pinterest-bot/
     ├── test_image_builder.py
     ├── test_controller_and_client.py
     ├── test_pexels_and_auto_bg.py
-    └── test_oauth_helper.py
+    ├── test_oauth_helper.py
+    └── test_switch_to_production.py
 ```
 
 ---
@@ -109,10 +111,14 @@ python scripts/get_oauth_tokens.py --write-env
 
 # 5. List Pinterest boards to populate data/queue.csv
 python main.py --list-boards
+
+# 6. Switch from Sandbox to Production when ready (do not run until approved)
+python scripts/switch_to_production.py
 ```
 
 ### Pending Setup Actions
 - [x] Create GitHub repository `https://github.com/Shri-85535/iratech-pinterest-bot` and push `iratech-pinterest-bot/` (`main`).
-- [ ] Run `python scripts/get_oauth_tokens.py --write-env` locally to generate initial `PINTEREST_ACCESS_TOKEN` and `PINTEREST_REFRESH_TOKEN` with `pins:write` scope.
-- [ ] Add repository secrets in GitHub (`PINTEREST_APP_ID`, `PINTEREST_APP_SECRET`, `PINTEREST_ACCESS_TOKEN`, `PINTEREST_REFRESH_TOKEN`, optional `PEXELS_API_KEY`, optional `GITHUB_TOKEN`).
-- [ ] Run `python main.py --list-boards` and replace placeholder `board_id` values in `data/queue.csv` before enabling live scheduled runs.
+- [x] Switch to Production API (`https://api.pinterest.com/v5`) after Standard access approval (`f384600`) and populate real 18-digit `board_id` values in `data/queue.csv`.
+- [x] Run `python scripts/get_oauth_tokens.py --write-env` locally (`2026-12-26`) to obtain valid Production `PINTEREST_ACCESS_TOKEN` and `PINTEREST_REFRESH_TOKEN`.
+- [ ] Sync the fresh `PINTEREST_ACCESS_TOKEN` and `PINTEREST_REFRESH_TOKEN` (plus `PINTEREST_APP_ID` and `PINTEREST_APP_SECRET`) into GitHub Repository Secrets (`https://github.com/Shri-85535/iratech-pinterest-bot/settings/secrets/actions`).
+- [ ] *(Optional for 30-day auto-rotation in CI)* Add a Fine-Grained PAT with `Secrets: Read and write` as `SECRETS_PAT` in GitHub Repository Secrets.
