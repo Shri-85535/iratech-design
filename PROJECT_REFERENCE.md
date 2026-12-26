@@ -90,7 +90,7 @@ iratech-pinterest-bot/
 7. **Automatic Background Resolution (`background_image_path = AUTO` or empty):**
    - Searches Pexels API (`PEXELS_API_KEY`, portrait orientation, `"minimalist desk setup"` / `"home office desk"`), caches to `output/cache/`, and renders the `1000x1500` overlay.
    - When `PEXELS_API_KEY` is missing or offline, rotates randomly through high-resolution portrait photography in `assets/backgrounds/` (skipping placeholder `desk_setup_*` files), or generates a smooth dark-teal gradient card if that folder is empty.
-   - `PinRenderer` preserves the upper ~55–60% of the workspace photograph unobstructed, with a frosted lower-third `#161920` editorial card.
+   - `PinRenderer` keeps the workspace photograph clean and renders only a minimal frosted `• IRATECH DESIGN` pill badge above Pinterest's bottom UI controls (no large headline card or redundant `Explore Setup` button).
 
 ---
 
