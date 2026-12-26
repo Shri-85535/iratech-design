@@ -120,5 +120,5 @@ python scripts/switch_to_production.py
 - [x] Create GitHub repository `https://github.com/Shri-85535/iratech-pinterest-bot` and push `iratech-pinterest-bot/` (`main`).
 - [x] Switch to Production API (`https://api.pinterest.com/v5`) after Standard access approval (`f384600`) and populate real 18-digit `board_id` values in `data/queue.csv`.
 - [x] Run `python scripts/get_oauth_tokens.py --write-env` locally (`2026-12-26`) to obtain valid Production `PINTEREST_ACCESS_TOKEN` and `PINTEREST_REFRESH_TOKEN`.
-- [ ] Sync the fresh `PINTEREST_ACCESS_TOKEN` and `PINTEREST_REFRESH_TOKEN` (plus `PINTEREST_APP_ID` and `PINTEREST_APP_SECRET`) into GitHub Repository Secrets (`https://github.com/Shri-85535/iratech-pinterest-bot/settings/secrets/actions`).
-- [ ] *(Optional for 30-day auto-rotation in CI)* Add a Fine-Grained PAT with `Secrets: Read and write` as `SECRETS_PAT` in GitHub Repository Secrets.
+- [x] Sync the fresh `PINTEREST_ACCESS_TOKEN` and `PINTEREST_REFRESH_TOKEN` (plus `PINTEREST_APP_ID` and `PINTEREST_APP_SECRET`) into GitHub Repository Secrets (`https://github.com/Shri-85535/iratech-pinterest-bot/settings/secrets/actions`).
+- [x] Add a Fine-Grained PAT with `Secrets: Read and write` as `SECRETS_PAT` in GitHub Repository Secrets for 30-day automatic token rotation in CI.
