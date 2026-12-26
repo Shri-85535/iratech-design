@@ -89,7 +89,8 @@ iratech-pinterest-bot/
    - `data/queue.csv` (`POSTED`) and `data/history.json` are updated **only** upon HTTP `201 Created`.
 7. **Automatic Background Resolution (`background_image_path = AUTO` or empty):**
    - Searches Pexels API (`PEXELS_API_KEY`, portrait orientation, `"minimalist desk setup"` / `"home office desk"`), caches to `output/cache/`, and renders the `1000x1500` overlay.
-   - When `PEXELS_API_KEY` is missing or offline, rotates randomly through `assets/backgrounds/` images, or generates a sleek dark-teal gradient card if that folder is empty.
+   - When `PEXELS_API_KEY` is missing or offline, rotates randomly through high-resolution portrait photography in `assets/backgrounds/` (skipping placeholder `desk_setup_*` files), or generates a smooth dark-teal gradient card if that folder is empty.
+   - `PinRenderer` preserves the upper ~55–60% of the workspace photograph unobstructed, with a frosted lower-third `#161920` editorial card.
 
 ---
 
